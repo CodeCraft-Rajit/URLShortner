@@ -7,6 +7,9 @@
     /// </summary>
     public string Baseurl { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Gets or sets the maximum request per minute
+    /// </summary>
     public int MaxRequestPerMinute { get; set; }
   }
 }
