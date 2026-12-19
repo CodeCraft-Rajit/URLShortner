@@ -50,8 +50,8 @@ namespace URLShortner.Security
       // Get Ip 
       string ipAddress = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
     
-      int currentCount = CountRequest.AddOrUpdate(ipAddress, 1, (key, oldval) => oldval + 1);
-      return currentCount <= maxRequestPerMinute;
+      int currentCounts = CountRequest.AddOrUpdate(ipAddress, 1, (key, oldval) => oldval + 1);
+      return currentCounts <= maxRequestPerMinute;
 
     }
 
