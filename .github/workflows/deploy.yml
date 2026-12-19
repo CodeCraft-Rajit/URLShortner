@@ -1,0 +1,38 @@
+name: Build and Deploy to Azure
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Get short SHA
+        id: vars
+        run: echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Login to ACR
+        run: az acr login --name myfirsturlshortner
+
+      - name: Build and Push Docker Image
+        run: |
+          docker build -f URLShortner/Dockerfile -t myfirsturlshortner.azurecr.io/url-shortner:${{ steps.vars.outputs.sha_short }} -t myfirsturlshortner.azurecr.io/url-shortner:latest .
+          docker push myfirsturlshortner.azurecr.io/url-shortner:${{ steps.vars.outputs.sha_short }}
+          docker push myfirsturlshortner.azurecr.io/url-shortner:latest
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'url-shortener-rajit'
+          images: 'myfirsturlshortner.azurecr.io/url-shortner:${{ steps.vars.outputs.sha_short }}'
