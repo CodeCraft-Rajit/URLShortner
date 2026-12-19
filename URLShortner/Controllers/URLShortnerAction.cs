@@ -57,11 +57,6 @@ namespace URLShortner.Controllers
 
     }
 
-    //[HttpGet]
-    //public IActionResult GetShortURL()
-    //{
-    //  CreateNewShortURL();
-    //}
     private string CreateNewShortURL(string shortcode)
     {
       string shorturl = string.Empty;

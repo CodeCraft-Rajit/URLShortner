@@ -25,15 +25,7 @@ namespace URLShortner
       try
       {
         string code = string.Empty;
-        //if (!StoreURLCode.TryGetValue(url, out code))
-        //{
-        //  // code not present , so create one and add them in dictionary 
-        //  code = EncodeUsing62.Encode(counter);
-        //  StoreURLCode.TryAdd(url, code);
-        //  return code;
-        //}
-        //return code;
-
+       
         // using this way to avoid thread accessing the same block . This maintain atomicity
         // GetorAdd removes the TryAdd method 
         return StoreURLCode.GetOrAdd(url, (key) =>
