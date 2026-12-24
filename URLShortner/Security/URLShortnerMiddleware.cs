@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Options;
 using System.Collections.Concurrent;
 using System.Diagnostics.Metrics;
+using URLShortner.Core;
 
 namespace URLShortner.Security
 {

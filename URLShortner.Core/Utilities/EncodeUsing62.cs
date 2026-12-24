@@ -1,4 +1,4 @@
-﻿namespace URLShortner.Utilities
+﻿namespace URLShortner.Core.Utilities
 {
   public static class EncodeUsing62
   {
