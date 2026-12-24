@@ -24,7 +24,6 @@ namespace URLShortner.Core.Services
             var sender = _serviceBusClient.CreateSender(_settings.ServiceBusQueueName);
             string messageBody = JsonSerializer.Serialize(payload);
             var message = new ServiceBusMessage(messageBody);
-
             await sender.SendMessageAsync(message);
         }
 
